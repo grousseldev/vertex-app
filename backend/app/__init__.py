@@ -2,8 +2,12 @@ import dotenv
 from flask import Flask
 from werkzeug.exceptions import HTTPException
 
-from app import health
+from app import (
+    health,
+    models,  # noqa: F401
+)
 from app.config import Config
+from app.extensions import db, migrate, redis
 
 
 def create_app(test_config=None):
@@ -13,6 +17,9 @@ def create_app(test_config=None):
     if test_config is not None:
         app.config.from_mapping(test_config)
     Config.check(app)
+    db.init_app(app)
+    migrate.init_app(app, db)
+    redis.init_app(app)
     app.register_blueprint(health.bp)
 
     @app.errorhandler(HTTPException)

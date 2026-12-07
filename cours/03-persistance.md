@@ -15,18 +15,18 @@ Modèles SQLAlchemy et schéma versionné.
 
 ## Étapes
 
-- [ ] Écrire `compose.yaml` à la racine avec :
+- [x] Écrire `compose.yaml` à la racine avec :
   - `postgres:17-alpine` exposé sur le port **5433**, avec volume et healthcheck
   - `redis:8-alpine` exposé sur le port 6379
-- [ ] Ajouter les dépendances.
+- [x] Ajouter les dépendances.
 
 ```bash
 uv add flask-sqlalchemy flask-migrate "psycopg[binary]" redis
 ```
 
-- [ ] `DATABASE_URL` au format `postgresql+psycopg://user:password@localhost:5433/traces`.
-- [ ] Créer `app/extensions.py` (`db`, `migrate`) et les initialiser dans la factory.
-- [ ] Créer `app/models.py` :
+- [x] `DATABASE_URL` au format `postgresql+psycopg://user:password@localhost:5433/traces`.
+- [x] Créer `app/extensions.py` (`db`, `migrate`) et les initialiser dans la factory.
+- [x] Créer `app/models.py` :
 
 **athlete**
 
@@ -51,8 +51,8 @@ uv add flask-sqlalchemy flask-migrate "psycopg[binary]" redis
 
 Index sur `(athlete_id, start_date DESC)`.
 
-- [ ] Initialiser et générer la première migration (depuis `backend/`) : `flask db init`, `flask db migrate`, `flask db upgrade`, préfixés par `uv run flask --app app`.
-- [ ] **Relire** le fichier généré : l'autogénération n'est pas infaillible.
+- [x] Initialiser et générer la première migration (depuis `backend/`) : `flask db init`, `flask db migrate`, `flask db upgrade`, préfixés par `uv run flask --app app`.
+- [x] **Relire** le fichier généré : l'autogénération n'est pas infaillible.
 - [ ] Ajouter `GET /api/ready` : `200` si Postgres et Redis répondent, `503` sinon.
 - [ ] Tests : prévoir une base dédiée `traces_test`.
 

@@ -40,35 +40,35 @@ Pas de Keycloak ici : la session Flask (cookie signé) contient l'id de l'athlè
 
 ### Client
 
-- [ ] `app/strava/client.py` : `exchange_code`, `refresh`, `list_activities`.
-- [ ] Mettre un `timeout` sur chaque appel (`requests` n'en a pas par défaut).
-- [ ] `app/strava/fake.py` : même interface, données en dur.
+- [x] `app/strava/client.py` : `exchange_code`, `refresh`, `list_activities`.
+- [x] Mettre un `timeout` sur chaque appel (`requests` n'en a pas par défaut).
+- [x] `app/strava/fake.py` : même interface, données en dur.
   - Générer des tracés avec le paquet `polyline` (`uv add --dev polyline`, puis `polyline.encode([(45.19, 5.72), ...])`) et coller les chaînes obtenues.
   - Prévoir une cinquantaine d'activités, dont quelques-unes sans tracé.
-- [ ] Choisir le client dans la factory selon `STRAVA_FAKE`. En mode simulé, `/login` ouvre directement une session.
+- [x] Choisir le client dans la factory selon `STRAVA_FAKE`. En mode simulé, `/login` ouvre directement une session.
 
 ### OAuth
 
-- [ ] `/login` : générer un `state` aléatoire, le stocker dans Redis avec une durée de vie de 10 min.
-- [ ] `/callback` : consommer le `state` (usage unique), refuser sinon.
-- [ ] Vérifier que le scope accordé contient bien `activity:read_all`.
-- [ ] Créer ou mettre à jour l'athlète, remplir la session.
-- [ ] Cookie de session : `HttpOnly`, `SameSite=Lax`, `Secure` piloté par configuration.
-- [ ] Écrire un décorateur `@login_required`.
+- [x] `/login` : générer un `state` aléatoire, le stocker dans Redis avec une durée de vie de 10 min.
+- [x] `/callback` : consommer le `state` (usage unique), refuser sinon.
+- [x] Vérifier que le scope accordé contient bien `activity:read_all`.
+- [x] Créer ou mettre à jour l'athlète, remplir la session.
+- [x] Cookie de session : `HttpOnly`, `SameSite=Lax`, `Secure` piloté par configuration.
+- [x] Écrire un décorateur `@login_required`.
 
 ### Import
 
-- [ ] Rafraîchir le jeton s'il expire dans moins de 5 min.
-- [ ] Paginer jusqu'à obtenir une page vide.
-- [ ] Upsert Postgres (`insert(...).on_conflict_do_update`) : relancer l'import ne crée pas de doublon.
-- [ ] Import incrémental avec `after` = date de la dernière trace connue.
-- [ ] Verrou Redis (`SET NX EX`) : un seul import à la fois par athlète (409 sinon).
-- [ ] Gérer 401 (reconnexion) et 429 (quota) proprement.
-- [ ] Ne jamais journaliser les jetons.
+- [x] Rafraîchir le jeton s'il expire dans moins de 5 min.
+- [x] Paginer jusqu'à obtenir une page vide.
+- [x] Upsert Postgres (`insert(...).on_conflict_do_update`) : relancer l'import ne crée pas de doublon.
+- [x] Import incrémental avec `after` = date de la dernière trace connue.
+- [x] Verrou Redis (`SET NX EX`) : un seul import à la fois par athlète (409 sinon).
+- [x] Gérer 401 (reconnexion) et 429 (quota) proprement.
+- [x] Ne jamais journaliser les jetons.
 
 ### Tests
 
-- [ ] Tester le callback (state valide, invalide) et l'upsert avec le faux client.
+- [x] Tester le callback (state valide, invalide) et l'upsert avec le faux client.
 
 ## Tester à la main
 
@@ -80,8 +80,8 @@ await (await fetch('/api/traces/sync', { method: 'POST' })).json()
 
 ## Terminé quand
 
-- [ ] La table `trace` est remplie.
-- [ ] Deux imports successifs laissent le même nombre de lignes.
+- [x] La table `trace` est remplie.
+- [x] Deux imports successifs laissent le même nombre de lignes.
 
 ## Références
 

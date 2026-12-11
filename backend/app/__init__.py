@@ -3,11 +3,14 @@ from flask import Flask
 from werkzeug.exceptions import HTTPException
 
 from app import (
+    auth,
     health,
+    me,
     models,  # noqa: F401
+    traces,
 )
 from app.config import Config
-from app.extensions import db, migrate, redis
+from app.extensions import db, migrate, redis, strava
 
 
 def create_app(test_config=None):
@@ -20,7 +23,13 @@ def create_app(test_config=None):
     db.init_app(app)
     migrate.init_app(app, db)
     redis.init_app(app)
+    strava.init_app(app)
+
+    # API blueprints
     app.register_blueprint(health.bp)
+    app.register_blueprint(auth.bp)
+    app.register_blueprint(me.bp)
+    app.register_blueprint(traces.bp)
 
     @app.errorhandler(HTTPException)
     def handle_http_error(error):

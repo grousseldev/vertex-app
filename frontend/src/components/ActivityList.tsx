@@ -1,20 +1,36 @@
-import { useState } from "react";
 import { useTraces } from "../hooks/useTraces";
 import { ActivityCard } from "./ActivityCard";
 import type { Trace } from "../api/traces/types";
 import { Pagination } from "./Pagination";
 
-export function ActivityList() {
-    const [page, setPage] = useState(1);
-    const traces = useTraces(page);
+export interface ActivityListProps {
+    page: number,
+    setPage: (page: number) => void
+    selectedId: number | null,
+    setSelectedId: (id: number | null) => void
+    hoveredId: number | null,
+    setHoveredId: (id: number | null) => void
+}
 
-    if (traces.isPending) return <p>Chargement…</p>
-    if (traces.isError) return <p>Erreur : {traces.error.message}</p>
+export function ActivityList(props: ActivityListProps) {
+    const traces = useTraces(props.page);
 
-    if (traces.data.total === 0) return <p>Aucune activité à afficher.</p>
+    if (traces.isPending) return <p className="py-8 text-center text-stone-500">Chargement…</p>
+    if (traces.isError) return <p className="py-8 text-center text-red-600">Erreur : {traces.error.message}</p>
 
-    return <>
-        <Pagination page={page} pageCount={Math.ceil(traces.data.total / traces.data.size)} onChange={setPage} />
-        {traces.data.items.map((trace: Trace) => <ActivityCard trace={trace} key={trace.id} />)}
-    </>
+    if (traces.data.total === 0) return <p className="py-8 text-center text-stone-500">Aucune activité à afficher.</p>
+
+    return <div className="space-y-4">
+        <Pagination page={props.page} pageCount={Math.ceil(traces.data.total / traces.data.size)} onChange={props.setPage} />
+        <div className="space-y-3">
+            {traces.data.items.map((trace: Trace) => (
+                <ActivityCard key={trace.id}
+                    trace={trace}
+                    isSelected={trace.id === props.selectedId}
+                    isHovered={trace.id === props.hoveredId}
+                    onSelect={(id) => props.setSelectedId(id)}
+                    onHover={(id) => props.setHoveredId(id)} />
+            ))}
+        </div>
+    </div>
 }

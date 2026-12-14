@@ -1,4 +1,36 @@
 services:
+  migrate:
+    build: ./backend
+    command: flask db upgrade
+    env_file: backend/.env
+    environment: &backend-env
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-traces}:${POSTGRES_PASSWORD:-traces}@postgres:5432/traces
+      REDIS_URL: redis://redis:6379/0
+      PUBLIC_URL: http://localhost:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles: [ app ]
+
+  api:
+    build: ./backend
+    env_file: backend/.env
+    environment: *backend-env
+    profiles: [ app ]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    profiles: [ app ]
+    depends_on:
+      - api
+
   postgres:
     image: postgres:17-alpine
     environment:

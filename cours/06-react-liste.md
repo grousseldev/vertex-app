@@ -23,13 +23,13 @@ Connexion, bouton de synchronisation, liste paginée.
 
 ## Étapes
 
-- [ ] Créer le projet.
+- [x] Créer le projet.
 
 ```bash
 npm create vite@latest frontend -- --template react-ts
 ```
 
-- [ ] Depuis `frontend/` :
+- [x] Depuis `frontend/` :
 
 ```bash
 npm install @tanstack/react-query
@@ -39,22 +39,22 @@ npm install @tanstack/react-query
 npm install -D vitest jsdom @testing-library/react @testing-library/dom
 ```
 
-- [ ] Configurer le proxy Vite : `/api` → `http://localhost:5001` (même origine, pas de CORS).
-- [ ] Remettre `PUBLIC_URL=http://localhost:5173` côté backend.
-- [ ] `src/api/` : types TypeScript du contrat et fonctions `fetch` (penser que `fetch` ne rejette pas sur un 4xx).
-- [ ] Hooks : `useMe`, `useTraces(page)`, `useSync`.
-- [ ] Non connecté : un lien « Se connecter avec Strava » (navigation complète, pas un `fetch`).
-- [ ] Connecté : prénom, déconnexion, « Synchroniser », liste.
-- [ ] Composants `ActivityList`, `ActivityCard`, `Pagination`.
-- [ ] Formater distance, durée, dénivelé, date en `fr-FR`.
-- [ ] Gérer chargement, erreur, liste vide.
-- [ ] Après synchronisation, invalider la requête des traces.
-- [ ] Un test de `ActivityCard`.
+- [x] Configurer le proxy Vite : `/api` → `http://localhost:5001` (même origine, pas de CORS).
+- [x] Remettre `PUBLIC_URL=http://localhost:5173` côté backend.
+- [x] `src/api/` : types TypeScript du contrat et fonctions `fetch` (penser que `fetch` ne rejette pas sur un 4xx).
+- [x] Hooks : `useMe`, `useTraces(page)`, `useSync`.
+- [x] Non connecté : un lien « Se connecter avec Strava » (navigation complète, pas un `fetch`).
+- [x] Connecté : prénom, déconnexion, « Synchroniser », liste.
+- [x] Composants `ActivityList`, `ActivityCard`, `Pagination`.
+- [x] Formater distance, durée, dénivelé, date en `fr-FR`.
+- [x] Gérer chargement, erreur, liste vide.
+- [x] Après synchronisation, invalider la requête des traces.
+- [x] Un test de `ActivityCard`.
 
 ## Terminé quand
 
-- [ ] Connexion → synchronisation → liste paginée dans le navigateur.
-- [ ] `npm run build`, `npm run lint` et `npx vitest run` passent.
+- [x] Connexion → synchronisation → liste paginée dans le navigateur.
+- [x] `npm run build`, `npm run lint` et `npx vitest run` passent.
 
 ## Références
 

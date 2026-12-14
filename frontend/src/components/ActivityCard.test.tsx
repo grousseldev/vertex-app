@@ -17,8 +17,15 @@ const trace: Trace = {
   polyline: null,
 }
 
+const props = {
+  isSelected: false,
+  isHovered: false,
+  onSelect: () => {},
+  onHover: () => {},
+}
+
 it("affiche les informations d'une activité", () => {
-  render(<ActivityCard trace={trace} />)
+  render(<ActivityCard {...props} trace={trace} />)
 
   expect(screen.getByText('Bastille avant le boulot')).toBeDefined()
   expect(screen.getByText('Course à pied')).toBeDefined()
@@ -28,7 +35,7 @@ it("affiche les informations d'une activité", () => {
 })
 
 it('masque la distance et le dénivelé à 0', () => {
-  render(<ActivityCard trace={{ ...trace, distanceM: 0, elevationGainM: 0 }} />)
+  render(<ActivityCard {...props} trace={{ ...trace, distanceM: 0, elevationGainM: 0 }} />)
 
   expect(screen.queryByText(/\bkm\b/)).toBeNull()
   expect(screen.queryByText(/D\+/)).toBeNull()
